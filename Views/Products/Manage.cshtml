@@ -1,0 +1,100 @@
+﻿@model List<EcommerceApp.Models.Product>
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Manage Products</h2>
+
+    @if (ViewBag.Message != null)
+    {
+       <div class="row">
+              <div class="col-md-8 offset-md-2">
+                <div class="alert alert-success">
+                     @ViewBag.Message
+                </div>
+            </div>
+
+       </div>
+    }
+
+    <!-- PRODUCT LIST -->
+   
+    <div class="row justify-content-center">
+        <div class="col-md-8 ">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    Add New Product
+                </div>
+
+                <div class="card-body">
+                    <form method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input name="Name" class="form-control" />
+                            <span class="text-danger">@Html.ValidationMessage("Name")</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <input name="Description" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Price</label>
+                            <input name="Price" type="number" class="form-control" />
+                            <span class="text-danger">@Html.ValidationMessage("Price")</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Stock Quantity</label>
+                            <input name="StockQuantity" type="number" class="form-control" />
+                        </div>
+
+                        <div class="text-start">
+                            <button class="btn btn-primary">
+                                Add Product
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            <div class="card mt-4">
+                <div class="card-header bg-secondary text-white">
+                    Product List
+                </div>
+
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model)
+                            {
+                                <tr>
+                                    <td>@p.Id</td>
+                                    <td>@p.Name</td>
+                                    <td>@p.Description</td>
+                                    <td>@p.Price</td>
+                                    <td>@p.StockQuantity</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- ADD PRODUCT FORM -->
+
+</div>
